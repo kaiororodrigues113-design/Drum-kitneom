@@ -72,6 +72,61 @@ function playDrum(type) {
       lowTom.stop(now + 0.5);
       break;
 
+    case "H": // Crash (ruído com decaimento longo)
+      const crash = audioCtx.createBufferSource();
+      const crashBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.5, audioCtx.sampleRate);
+      const crashData = crashBuffer.getChannelData(0);
+      for (let i = 0; i < crashData.length; i++) crashData[i] = Math.random() * 2 - 1;
+      crash.buffer = crashBuffer;
+      const crashGain = audioCtx.createGain();
+      crash.connect(crashGain).connect(audioCtx.destination);
+      crashGain.gain.setValueAtTime(0.5, now);
+      crashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      crash.start();
+      crash.stop(now + 0.5);
+      break;
+
+    case "J": // Ride (ruído mais curto e suave)
+      const ride = audioCtx.createBufferSource();
+      const rideBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.15, audioCtx.sampleRate);
+      const rideData = rideBuffer.getChannelData(0);
+      for (let i = 0; i < rideData.length; i++) rideData[i] = Math.random() * 2 - 1;
+      ride.buffer = rideBuffer;
+      const rideGain = audioCtx.createGain();
+      ride.connect(rideGain).connect(audioCtx.destination);
+      rideGain.gain.setValueAtTime(0.3, now);
+      rideGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      ride.start();
+      ride.stop(now + 0.15);
+      break;
+
+    case "K": // Clap
+      const clap = audioCtx.createBufferSource();
+      const clapBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.2, audioCtx.sampleRate);
+      const clapData = clapBuffer.getChannelData(0);
+      for (let i = 0; i < clapData.length; i++) clapData[i] = Math.random() * 2 - 1;
+      clap.buffer = clapBuffer;
+      const clapGain = audioCtx.createGain();
+      clap.connect(clapGain).connect(audioCtx.destination);
+      clapGain.gain.setValueAtTime(0.6, now);
+      clapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      clap.start();
+      clap.stop(now + 0.2);
+      break;
+
+    case "L": // Percussão adicional (tom curto)
+      const perc = audioCtx.createOscillator();
+      const percGain = audioCtx.createGain();
+      perc.type = "triangle";
+      perc.frequency.setValueAtTime(300, now);
+      perc.frequency.exponentialRampToValueAtTime(150, now + 0.1);
+      percGain.gain.setValueAtTime(0.5, now);
+      percGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      perc.connect(percGain).connect(audioCtx.destination);
+      perc.start();
+      perc.stop(now + 0.1);
+      break;
+
     default:
       console.log("Tecla sem som definido:", type);
   }
